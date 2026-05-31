@@ -50,7 +50,7 @@ mysqli_query(
     "DELETE FROM cart WHERE user_id = $user_id"
 );
 
-header("Location: ../pages/orders.php");
+header("Location: ../pages/payment.php?order_id=".$order_id);
 exit();
 
 ?>
