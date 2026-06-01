@@ -59,6 +59,12 @@ exit();
 <div class="container mt-5">
 
 <h2>Ajouter un Plat</h2>
+<a href="foods.php"
+class="btn btn-secondary mb-3">
+
+⬅ Retour
+
+</a>
 
 <form method="POST"
 enctype="multipart/form-data">

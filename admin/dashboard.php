@@ -20,6 +20,10 @@ $orders = mysqli_fetch_row(
 mysqli_query($conn,"SELECT COUNT(*) FROM orders")
 )[0];
 
+$deliveries = mysqli_fetch_row(
+mysqli_query($conn,"SELECT COUNT(*) FROM deliveries")
+)[0];
+
 $revenue = mysqli_fetch_row(
 mysqli_query($conn,"SELECT SUM(total_price) FROM orders")
 )[0];
@@ -65,6 +69,10 @@ mysqli_query($conn,"SELECT SUM(total_price) FROM orders")
 
 <a href="orders.php">
 📦 Commandes
+</a>
+
+<a href="deliveries.php">
+🚚 Livraisons
 </a>
 
 <a href="../api/logout.php">
@@ -113,6 +121,15 @@ Dashboard Administrateur
 <div class="card-body">
 <h5>Commandes</h5>
 <h2><?php echo $orders; ?></h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card text-center shadow">
+<div class="card-body">
+<h5>Livraisons</h5>
+<h2><?php echo $deliveries; ?></h2>
 </div>
 </div>
 </div>

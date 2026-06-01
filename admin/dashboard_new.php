@@ -249,6 +249,54 @@ Tableau de bord
 Statistiques générales
 </div>
 
+<div class="card mt-4 shadow">
+
+<div class="card-header">
+
+<h5>📦 Dernières Commandes</h5>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-hover">
+
+<tr>
+<th>ID</th>
+<th>Montant</th>
+<th>Statut</th>
+</tr>
+
+<?php
+
+$latest_orders = mysqli_query(
+$conn,
+"SELECT * FROM orders ORDER BY id DESC LIMIT 5"
+);
+
+while($order = mysqli_fetch_assoc($latest_orders))
+{
+
+?>
+
+<tr>
+
+<td>#<?php echo $order['id']; ?></td>
+
+<td><?php echo $order['total_price']; ?> DT</td>
+
+<td><?php echo $order['status']; ?></td>
+
+</tr>
+
+<?php } ?>
+
+</table>
+
+</div>
+
+</div>
+
 <div class="card-body">
 
 <canvas id="statsChart"></canvas>

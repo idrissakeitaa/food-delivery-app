@@ -1,21 +1,192 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
 
 body{
-    font-family:'Poppins',sans-serif;
     background:#f8fafc;
 }
 
+/* Navbar */
+
+.navbar{
+    backdrop-filter:blur(10px);
+}
+
+.navbar-brand{
+    font-size:1.6rem;
+    font-weight:700;
+}
+
+/* Hero Section */
+
+.hero{
+
+    min-height:90vh;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,.60),
+    rgba(0,0,0,.60)
+    ),
+    url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    align-items:center;
+
+    color:white;
+}
+
+/* Cartes */
+
 .card{
+
     border:none;
     border-radius:20px;
-    transition:0.3s;
+
+    transition:all .3s ease;
 }
 
 .card:hover{
-    transform:translateY(-5px);
-    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+    transform:translateY(-10px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
 }
 
+/* Restaurants */
+
+.restaurant-card{
+
+    border-radius:20px;
+    overflow:hidden;
+
+    transition:all .3s ease;
+}
+
+.restaurant-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+.restaurant-card img{
+
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+/* Boutons */
+
 .btn{
-    border-radius:12px;
+
+    border-radius:15px;
+    padding:10px 20px;
+}
+
+/* Images Hero */
+
+.hero img{
+
+    border-radius:25px;
+
+    transition:.4s;
+}
+
+.hero img:hover{
+
+    transform:scale(1.03);
+}
+
+/* Footer */
+
+footer{
+
+    font-size:14px;
+}
+.btn-success{
+
+    background:linear-gradient(
+    135deg,
+    #00c853,
+    #00e676
+    );
+
+    border:none;
+
+    box-shadow:
+    0 10px 25px rgba(0,200,83,.4);
+
+}
+
+.restaurant-card{
+
+border:none;
+
+border-radius:20px;
+
+overflow:hidden;
+
+transition:all .3s ease;
+
+}
+
+.restaurant-card:hover{
+
+transform:translateY(-12px);
+
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+
+}
+
+.restaurant-card img{
+
+height:250px;
+
+object-fit:cover;
+
+}
+
+.restaurant-card .btn{
+
+border-radius:12px;
+
+}
+
+.card-img-top{
+
+height:250px;
+
+object-fit:cover;
+
+}
+
+.restaurant-card{
+
+border:none;
+
+border-radius:20px;
+
+overflow:hidden;
+
+transition:all .3s ease;
+
+}
+
+.restaurant-card:hover{
+
+transform:translateY(-12px);
+
+box-shadow:0 20px 40px rgba(0,0,0,.20);
+
 }

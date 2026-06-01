@@ -97,6 +97,13 @@ style="object-fit:cover; border-radius:8px;">
 
 <td>
 
+<a href="restaurant_edit.php?id=<?php echo $row['id']; ?>"
+class="btn btn-primary btn-sm">
+
+Modifier
+
+</a>
+
 <a href="restaurant_delete.php?id=<?php echo $row['id']; ?>"
 class="btn btn-danger btn-sm">
 

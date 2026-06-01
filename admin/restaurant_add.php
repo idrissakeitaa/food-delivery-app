@@ -7,10 +7,17 @@ if(isset($_POST['submit']))
 $name = $_POST['name'];
 $address = $_POST['address'];
 
+$image = $_FILES['image']['name'];
+
+move_uploaded_file(
+$_FILES['image']['tmp_name'],
+"../uploads/restaurants/".$image
+);
+
 mysqli_query(
 $conn,
-"INSERT INTO restaurants(name,address)
-VALUES('$name','$address')"
+"INSERT INTO restaurants(name,address,image)
+VALUES('$name','$address','$image')"
 );
 
 header("Location: restaurants.php");
@@ -36,7 +43,14 @@ exit();
 
 <h2>Ajouter un Restaurant</h2>
 
-<form method="POST">
+<a href="restaurants.php"
+class="btn btn-secondary mb-3">
+
+⬅ Retour
+
+</a>
+
+<form method="POST" enctype="multipart/form-data">
 
 <div class="mb-3">
 
@@ -56,6 +70,18 @@ required>
 <input
 type="text"
 name="address"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Image du restaurant</label>
+
+<input
+type="file"
+name="image"
 class="form-control"
 required>
 
