@@ -49,75 +49,146 @@ exit();
 ?>
 
 <!DOCTYPE html>
-<html>
+
+<html lang="fr">
 
 <head>
 
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
 <title>Modifier Restaurant</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet"
+href="../assets/css/admin.css">
 
 </head>
 
 <body>
 
-<div class="container mt-5">
+<div class="sidebar">
 
-<h2>Modifier Restaurant</h2>
+<h3 class="p-3">
+<img src="../assets/images/logo.png" width="50">
+<h3>Biba & Mina Food</h3>
+</h3>
+
+<a href="dashboard.php">📊 Dashboard</a> <a href="restaurants.php">🏪 Restaurants</a> <a href="foods.php">🍕 Plats</a> <a href="orders.php">📦 Commandes</a> <a href="deliveries.php">🚚 Livraisons</a> <a href="../api/logout.php">🚪 Déconnexion</a>
+
+</div>
+
+<div class="content">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h2 class="mb-4">
+✏️ Modifier Restaurant
+</h2>
 
 <a href="restaurants.php"
-class="btn btn-secondary mb-3">
+class="btn btn-secondary mb-4">
 
 ⬅ Retour
 
 </a>
 
-<form method="POST" enctype="multipart/form-data">
+<form
+method="POST"
+enctype="multipart/form-data">
+
+<div class="mb-4">
+
+<label class="form-label">
+Image actuelle
+</label>
+
+<br>
+
+<img
+src="../uploads/restaurants/<?php echo $restaurant['image']; ?>"
+style="
+width:250px;
+height:180px;
+object-fit:cover;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+">
+
+</div>
 
 <div class="mb-3">
 
-<label>Nom</label>
+<label class="form-label">
+Nom du restaurant
+</label>
 
 <input
 type="text"
 name="name"
 value="<?php echo $restaurant['name']; ?>"
-class="form-control">
+class="form-control"
+required>
 
 </div>
 
 <div class="mb-3">
 
-<label>Adresse</label>
+<label class="form-label">
+Adresse
+</label>
 
 <input
 type="text"
 name="address"
 value="<?php echo $restaurant['address']; ?>"
-class="form-control">
+class="form-control"
+required>
 
 </div>
 
-<div class="mb-3">
+<div class="mb-4">
 
-<label>Nouvelle image</label>
+<label class="form-label">
+Nouvelle image
+</label>
 
 <input
 type="file"
 name="image"
 class="form-control">
 
+<small class="text-muted">
+Laissez vide pour conserver l'image actuelle.
+</small>
+
 </div>
 
 <button
+type="submit"
 name="submit"
 class="btn btn-success">
 
-Enregistrer
+<i class="bi bi-check-circle"></i>
+
+Enregistrer les modifications
 
 </button>
 
 </form>
+
+</div>
+
+</div>
 
 </div>
 

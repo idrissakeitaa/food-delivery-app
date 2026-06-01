@@ -11,30 +11,82 @@ $conn,
 ?>
 
 <!DOCTYPE html>
-<html>
+
+<html lang="fr">
 
 <head>
 
 <meta charset="UTF-8">
 
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
 <title>Gestion des Livraisons</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 
 <link rel="stylesheet"
 href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet"
+href="../assets/css/admin.css">
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 </head>
 
 <body>
 
-<div class="container mt-5">
+<div class="sidebar">
 
-<h2>Gestion des Livraisons</h2>
+<h3 class="p-3">
+<img src="../assets/images/logo.png" width="50">
+<h3>Biba & Mina Food</h3>
+</h3>
+
+<a href="dashboard.php">📊 Dashboard</a>
+
+<a href="restaurants.php">🏪 Restaurants</a>
+
+<a href="foods.php">🍕 Plats</a>
+
+<a href="orders.php">📦 Commandes</a>
+
+<a href="deliveries.php">🚚 Livraisons</a>
+
+<a href="../api/logout.php">🚪 Déconnexion</a>
+
+</div>
+
+<div class="content">
+
+<div class="card shadow mb-4">
+
+<div class="card-body">
+
+<h2>
+🚚 Gestion des Livraisons
+</h2>
+
+<p class="text-muted">
+Suivi et gestion des livreurs.
+</p>
+
+</div>
+
+</div>
+
+<div class="card shadow">
+
+<div class="card-body">
 
 <table
 id="deliveryTable"
-class="table table-bordered table-striped">
+class="table table-hover align-middle">
 
 <thead>
 
@@ -57,11 +109,19 @@ class="table table-bordered table-striped">
 
 <tr>
 
-<td><?php echo $delivery['id']; ?></td>
+<td>
+<strong>
+#<?php echo $delivery['id']; ?>
+</strong>
+</td>
 
-<td>#<?php echo $delivery['order_id']; ?></td>
+<td>
+#<?php echo $delivery['order_id']; ?>
+</td>
 
-<td><?php echo $delivery['delivery_person']; ?></td>
+<td>
+👤 <?php echo $delivery['delivery_person']; ?>
+</td>
 
 <td>
 
@@ -84,17 +144,21 @@ echo "<span class='badge bg-success'>Livré</span>";
 
 </td>
 
-<td><?php echo $delivery['created_at']; ?></td>
+<td>
+
+<?php echo $delivery['created_at']; ?>
+
+</td>
 
 <td>
 
-<a
-href="delivery_status.php?id=<?php echo $delivery['id']; ?>"
-class="btn btn-success btn-sm">
+<button
+class="btn btn-outline-success btn-sm"
+onclick="changeDeliveryStatus(<?php echo $delivery['id']; ?>)">
 
 Changer statut
 
-</a>
+</button>
 
 </td>
 
@@ -108,6 +172,10 @@ Changer statut
 
 </div>
 
+</div>
+
+</div>
+
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
@@ -118,9 +186,46 @@ Changer statut
 
 $(document).ready(function(){
 
-$('#deliveryTable').DataTable();
+$('#deliveryTable').DataTable({
+
+language:{
+
+url:'//cdn.datatables.net/plug-ins/1.13.8/i18n/fr-FR.json'
+
+}
 
 });
+
+});
+
+function changeDeliveryStatus(id)
+{
+
+Swal.fire({
+
+title:'Changer le statut de livraison ?',
+
+icon:'question',
+
+showCancelButton:true,
+
+confirmButtonText:'Oui',
+
+cancelButtonText:'Annuler'
+
+}).then((result)=>{
+
+if(result.isConfirmed)
+{
+
+window.location =
+'delivery_status.php?id='+id;
+
+}
+
+});
+
+}
 
 </script>
 

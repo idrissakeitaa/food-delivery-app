@@ -1,4 +1,5 @@
 <?php
+
 include("../config/database.php");
 
 if(isset($_POST['submit']))
@@ -24,39 +25,75 @@ header("Location: restaurants.php");
 exit();
 
 }
+
 ?>
 
 <!DOCTYPE html>
-<html>
+
+<html lang="fr">
 
 <head>
 
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
 <title>Ajouter Restaurant</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet"
+href="../assets/css/admin.css">
 
 </head>
 
 <body>
 
-<div class="container mt-5">
+<div class="sidebar">
 
-<h2>Ajouter un Restaurant</h2>
+<h3 class="p-3">
+<img src="../assets/images/logo.png" width="50">
+<h3>Biba & Mina Food</h3>
+</h3>
+
+<a href="dashboard.php">📊 Dashboard</a> <a href="restaurants.php">🏪 Restaurants</a> <a href="foods.php">🍕 Plats</a> <a href="orders.php">📦 Commandes</a> <a href="deliveries.php">🚚 Livraisons</a> <a href="../api/logout.php">🚪 Déconnexion</a>
+
+</div>
+
+<div class="content">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h2 class="mb-4">
+🏪 Ajouter un Restaurant
+</h2>
 
 <a href="restaurants.php"
-class="btn btn-secondary mb-3">
+class="btn btn-secondary mb-4">
 
 ⬅ Retour
 
 </a>
 
-<form method="POST" enctype="multipart/form-data">
+<form
+method="POST"
+enctype="multipart/form-data">
 
 <div class="mb-3">
 
-<label>Nom</label>
+<label class="form-label">
+Nom du restaurant
+</label>
 
-<input type="text"
+<input
+type="text"
 name="name"
 class="form-control"
 required>
@@ -65,7 +102,9 @@ required>
 
 <div class="mb-3">
 
-<label>Adresse</label>
+<label class="form-label">
+Adresse
+</label>
 
 <input
 type="text"
@@ -77,7 +116,9 @@ required>
 
 <div class="mb-3">
 
-<label>Image du restaurant</label>
+<label class="form-label">
+Image
+</label>
 
 <input
 type="file"
@@ -92,11 +133,15 @@ type="submit"
 name="submit"
 class="btn btn-success">
 
-Ajouter
+Ajouter le restaurant
 
 </button>
 
 </form>
+
+</div>
+
+</div>
 
 </div>
 

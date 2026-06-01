@@ -5,63 +5,77 @@ include("../config/database.php");
 
 $order_id = $_GET['order_id'];
 
-$sql = "
-SELECT *
-FROM deliveries
-WHERE order_id = $order_id
-";
-
-$result = mysqli_query($conn,$sql);
-
-$delivery = mysqli_fetch_assoc($result);
+$delivery = mysqli_fetch_assoc(
+mysqli_query(
+$conn,
+"SELECT * FROM deliveries
+WHERE order_id=$order_id"
+)
+);
 
 ?>
 
 <!DOCTYPE html>
+
 <html>
+
 <head>
 
 <meta charset="UTF-8">
 
-<title>Livraison</title>
+<title>Suivi Livraison</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet"
-href="../assets/css/style.css">
+
+<link rel="stylesheet" href="../assets/css/style.css">
 
 </head>
 
 <body>
 
-<div class="container mt-5">
+<div class="container py-5">
 
-<div class="card">
+<div class="card shadow-lg p-5">
 
-<div class="card-header">
-Suivi Livraison
-</div>
-
-<div class="card-body">
+<h1 class="mb-4">
+🚚 Suivi Livraison
+</h1>
 
 <h3>
-Livreur :
+👤 Livreur :
 <?php echo $delivery['delivery_person']; ?>
 </h3>
 
-<h4>
-Statut :
-<?php echo $delivery['status']; ?>
-</h4>
+<hr>
 
-<div class="alert alert-success">
+<?php
 
-Événement déclenché :
+$status = $delivery['status'];
+
+if($status=="assigned")
+{
+echo "<div class='alert alert-warning'>🟡 Livreur assigné</div>";
+}
+elseif($status=="on_the_way")
+{
+echo "<div class='alert alert-primary'>🔵 En route</div>";
+}
+else
+{
+echo "<div class='alert alert-success'>🟢 Livraison terminée</div>";
+}
+
+?>
+
+<div class="alert alert-success mt-4">
+
+Événement SOA :
 
 <strong>
-order_created → delivery_created
-</strong>
 
-</div>
+order_created → delivery_created
+
+</strong>
 
 </div>
 

@@ -52,7 +52,8 @@ mysqli_query($conn,"SELECT SUM(total_price) FROM orders")
 <div class="sidebar">
 
 <h3 class="p-3">
-🍔 Food Admin
+<img src="../assets/images/logo.png" width="50">
+<h3>Biba & Mina Food</h3>
 </h3>
 
 <a href="dashboard.php">
@@ -84,15 +85,21 @@ mysqli_query($conn,"SELECT SUM(total_price) FROM orders")
 <div class="content">
 
 <h1 class="mb-4">
-Dashboard Administrateur
+📊 Tableau de Bord Administrateur
 </h1>
+
+<p class="text-muted">
+Bienvenue dans le panneau de gestion de Biba & Mina Food.
+</p>
 
 <div class="row">
 
 <div class="col-md-3">
 <div class="card text-center shadow">
 <div class="card-body">
-<h5>Utilisateurs</h5>
+<h5>
+👥 Utilisateurs
+</h5>
 <h2><?php echo $users; ?></h2>
 </div>
 </div>
@@ -101,7 +108,9 @@ Dashboard Administrateur
 <div class="col-md-3">
 <div class="card text-center shadow">
 <div class="card-body">
-<h5>Restaurants</h5>
+<h5>
+🏪 Restaurants
+</h5>
 <h2><?php echo $restaurants; ?></h2>
 </div>
 </div>
@@ -110,7 +119,9 @@ Dashboard Administrateur
 <div class="col-md-3">
 <div class="card text-center shadow">
 <div class="card-body">
-<h5>Plats</h5>
+<h5>
+🍕 Plats
+</h5>
 <h2><?php echo $foods; ?></h2>
 </div>
 </div>
@@ -119,7 +130,9 @@ Dashboard Administrateur
 <div class="col-md-3">
 <div class="card text-center shadow">
 <div class="card-body">
-<h5>Commandes</h5>
+<h5>
+📦 Commandes
+</h5>
 <h2><?php echo $orders; ?></h2>
 </div>
 </div>
@@ -128,7 +141,9 @@ Dashboard Administrateur
 <div class="col-md-3">
 <div class="card text-center shadow">
 <div class="card-body">
-<h5>Livraisons</h5>
+<h5>
+🚚 Livraisons
+</h5>
 <h2><?php echo $deliveries; ?></h2>
 </div>
 </div>
@@ -145,7 +160,7 @@ Dashboard Administrateur
 <div class="card-body text-center">
 
 <h4>
-Revenus Totaux
+💰 Revenus Totaux
 </h4>
 
 <h1>
